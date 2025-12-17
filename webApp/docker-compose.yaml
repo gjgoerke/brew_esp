@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  webapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: brew_esp_webapp:latest
+    container_name: brew_esp_webapp
+    ports:
+      - "8000:80"
+    volumes:
+      # Mount app directory for development (hot reload)
+      - ./app:/code/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
