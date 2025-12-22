@@ -122,8 +122,6 @@
 
 // Use software SPI: CS, DI, DO, CLK
 Adafruit_MAX31865 thermo = Adafruit_MAX31865(4, 23, 19, 18);
-// use hardware SPI, just pass in the CS pin
-//Adafruit_MAX31865 thermo = Adafruit_MAX31865(10);
 
 // The value of the Rref resistor. Use 430.0 for PT100 and 4300.0 for PT1000
 #define RREF      430.0   //meassured: 429Ohm
@@ -131,16 +129,30 @@ Adafruit_MAX31865 thermo = Adafruit_MAX31865(4, 23, 19, 18);
 // 100.0 for PT100, 1000.0 for PT1000
 #define RNOMINAL  100.0
 
+void connectWiFi();
 void readRTD();
 
 void setup() {
   Serial.begin(115200);
+  Serial.println(WIFI_SSID);
+  connectWiFi();
   thermo.begin(MAX31865_3WIRE);  // 3 wire RTD.
 }
 
 
 void loop() {
   readRTD();
+}
+
+void connectWiFi() {
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("Connection Successful!");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());
 }
 
 void readRTD() {
